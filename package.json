@@ -1,0 +1,10 @@
+{
+  "name": "sketsa-elektronika",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Game gambar & tebak komponen elektronika (multiplayer online via Vercel + Ably)",
+  "dependencies": {
+    "ably": "^2.0.0"
+  },
+  "engines": { "node": ">=18" }
+}

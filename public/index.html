@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sketsa Elektronika — Lab Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="circuit-grid"></div>
+  </div>
+
+  <main>
+    <!-- HEADER -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-emblem">
+          <svg width="36" height="22" viewBox="0 0 56 28" aria-hidden="true">
+            <path d="M0 14h10l4-10 6 20 6-20 6 20 4-10h20" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-pill">
+            <span class="pulse-dot"></span>
+            <span>ELECTRONICS SKETCH LAB</span>
+          </div>
+          <h1>Sketsa Elektronika</h1>
+        </div>
+      </div>
+
+      <div class="audio-dock">
+        <button class="btn-ghost btn-sm" id="mu">Musik: nyala</button>
+        <button class="btn-ghost btn-sm" id="fx">Efek: nyala</button>
+      </div>
+    </header>
+
+    <!-- HERO / MENU UTAMA -->
+    <section id="menu" class="view-enter">
+      <div class="hero-banner">
+        <p class="hero-desc">Uji insting dan ketelitianmu menggambar simbol &amp; bentuk fisik komponen elektronika secara langsung di atas kanvas digital presisi.</p>
+      </div>
+
+      <div class="mode-grid">
+        <button id="bs" class="mode-card solo-theme">
+          <div class="card-top-row">
+            <span class="chip">SINGLE PLAYER</span>
+            <span class="arrow-icon">↗</span>
+          </div>
+          <div class="mode-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+            </svg>
+          </div>
+          <h2>Mode Solo</h2>
+          <p>Pilih jumlah ronde latihan mandiri dan dapatkan skor akurasi bentuk secara otomatis.</p>
+        </button>
+
+        <button id="bm" class="mode-card mp-theme">
+          <div class="card-top-row">
+            <span class="chip chip-cyan">MULTIPLAYER ONLINE</span>
+            <span class="arrow-icon">↗</span>
+          </div>
+          <div class="mode-icon icon-cyan">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <h2>Multiplayer Online</h2>
+          <p>Bermain bersama teman dari mana saja lewat internet—satu menggambar, yang lain berlomba menebak.</p>
+        </button>
+      </div>
+
+      <!-- ATURAN BERMAIN -->
+      <div class="glass-panel rules-panel">
+        <div class="rules-header">
+          <div>
+            <span class="eyebrow">PANDUAN &amp; KETENTUAN</span>
+            <h3>Aturan Bermain</h3>
+          </div>
+          <span class="chip rules-chip">60 DETIK / RONDE</span>
+        </div>
+        <div class="rules-grid">
+          <div class="rule-item">
+            <span class="rule-num">01</span>
+            <div>
+              <strong>Mode Solo (Latihan Akurasi)</strong>
+              <p>Pilih mode target (acak atau 3 opsi), jumlah ronde, dan kategori. Gambar komponen di kanvas lalu klik Nilai Gambar untuk melihat persentase kemiripan.</p>
+            </div>
+          </div>
+          <div class="rule-item">
+            <span class="rule-num">02</span>
+            <div>
+              <strong>Multiplayer Online (Gambar &amp; Tebak)</strong>
+              <p>Semua pemain masuk ke kode ruang yang sama; pemain pertama menjadi host. Satu pemain menggambar komponen target, sementara pemain lain mengetik jawaban di kolom obrolan.</p>
+            </div>
+          </div>
+          <div class="rule-item">
+            <span class="rule-num">03</span>
+            <div>
+              <strong>Sistem Poin &amp; Waktu</strong>
+              <p>Setiap ronde berdurasi 60 detik. Tebakan benar lebih cepat memberi poin lebih besar (50–100 poin), penggambaran mendapat bonus poin, dan akurasi solo dihitung dari kemiripan bentuk.</p>
+            </div>
+          </div>
+          <div class="rule-item">
+            <span class="rule-num">04</span>
+            <div>
+              <strong>Alat Kanvas &amp; Etika Ruang</strong>
+              <p>Gunakan <em>Pensil</em>, <em>Penghapus</em>, atau <em>Bersihkan</em> sesuai kebutuhan. Jangan menuliskan nama komponen secara langsung pada gambar agar permainan tetap seru.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TIM PENGEMBANG / AUTHOR -->
+      <div class="glass-panel credits-panel">
+        <div class="credits-header">
+          <span class="eyebrow">TIM PENGEMBANG</span>
+          <h3>Pembuat Game</h3>
+        </div>
+        <div class="credits-grid">
+          <div class="credit-card lead">
+            <div class="credit-badge">01</div>
+            <div class="credit-info">
+              <strong>Muh Khaeril</strong>
+              <span>Ketua / Pengembang Logika</span>
+            </div>
+          </div>
+          <div class="credit-card">
+            <div class="credit-badge">02</div>
+            <div class="credit-info">
+              <strong>Indra Wira Fajrin A.</strong>
+              <span>Desain Interface</span>
+            </div>
+          </div>
+          <div class="credit-card">
+            <div class="credit-badge">03</div>
+            <div class="credit-info">
+              <strong>Nurzahrani</strong>
+              <span>Penguji</span>
+            </div>
+          </div>
+          <div class="credit-card">
+            <div class="credit-badge">04</div>
+            <div class="credit-info">
+              <strong>Wahyu Aqdani</strong>
+              <span>Dokumentasi</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PENGATURAN SOLO -->
+    <section id="cat" class="view-enter hid">
+      <div class="panel-header">
+        <div>
+          <span class="eyebrow">KONFIGURASI SESI</span>
+          <h2>Pengaturan Mode Solo</h2>
+        </div>
+        <button class="btn-ghost btn-sm" id="bc">← Kembali</button>
+      </div>
+
+      <div class="glass-panel round-config">
+        <div class="config-info">
+          <span class="config-title">Mode Pemilihan Komponen</span>
+          <span class="config-sub">Acak otomatis atau pilih sendiri dari 3 opsi teks</span>
+        </div>
+        <div class="mode-pill-group" id="solo-mode">
+          <button type="button" class="btn-primary btn-sm" data-m="acak">Acak Otomatis</button>
+          <button type="button" class="btn-ghost btn-sm" data-m="pilih">Pilih Sendiri (3 Opsi)</button>
+        </div>
+      </div>
+
+      <div class="glass-panel round-config">
+        <div class="config-info">
+          <span class="config-title">Jumlah Ronde Permainan</span>
+          <span class="config-sub">Tentukan banyaknya komponen yang akan diujikan</span>
+        </div>
+        <div class="pill-group" id="solo-rounds">
+          <button type="button" class="btn-ghost btn-sm" data-r="3">3 Ronde</button>
+          <button type="button" class="btn-primary btn-sm" data-r="5">5 Ronde</button>
+          <button type="button" class="btn-ghost btn-sm" data-r="10">10 Ronde</button>
+          <button type="button" class="btn-ghost btn-sm" data-r="15">15 Ronde</button>
+          <button type="button" class="btn-ghost btn-sm" data-r="25">25 Ronde</button>
+        </div>
+      </div>
+
+      <div class="cat-section-title">Pilih Kategori Komponen</div>
+      <div class="cats" id="cs"></div>
+    </section>
+
+    <!-- GABUNG MULTIPLAYER -->
+    <section id="join" class="view-enter hid">
+      <div class="glass-panel join-box">
+        <div class="panel-header">
+          <div>
+            <span class="eyebrow">KONEKSI ONLINE</span>
+            <h2>Masuk Ruang Online</h2>
+          </div>
+          <button class="btn-ghost btn-sm" id="bb">← Batal</button>
+        </div>
+        <p class="hint">Bagikan kode ruang ke teman. Pemain pertama yang masuk menjadi host, jadi host jangan menutup tab selama game berlangsung.</p>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="nm">Nama Panggilan</label>
+            <input id="nm" placeholder="Masukkan namamu..." maxlength="14">
+          </div>
+          <div class="field">
+            <label for="rm">Kode Ruang</label>
+            <input id="rm" placeholder="LAB" value="LAB" maxlength="8">
+          </div>
+        </div>
+
+        <button id="bj" class="btn-primary btn-block" style="margin-top: 18px;">Gabung ke Ruang →</button>
+        <p id="jm" class="status-msg"></p>
+      </div>
+    </section>
+
+    <!-- ARENA PERMAINAN -->
+    <section id="game" class="view-enter hid">
+      <!-- AREA KANVAS UTAMA -->
+      <div class="glass-panel arena-main">
+        <div class="hud-bar">
+          <div class="target-box">
+            <span class="target-label" id="tl">TARGET SKETSA</span>
+            <div class="word" id="wd"></div>
+          </div>
+          <div class="timer-badge" id="tm"></div>
+        </div>
+
+        <div class="progress-track">
+          <i id="tf"></i>
+        </div>
+
+        <div id="pk-box" class="pick-box hid">
+          <span class="pick-title">PILIH KOMPONEN YANG INGIN DIGAMBAR</span>
+          <div id="pk-opts" class="choice-grid"></div>
+        </div>
+
+        <div class="canvas-stage">
+          <div class="corner-mark tl"></div>
+          <div class="corner-mark tr"></div>
+          <div class="corner-mark bl"></div>
+          <div class="corner-mark br"></div>
+          <canvas id="cv" width="400" height="400"></canvas>
+        </div>
+
+        <div class="toolbar" id="tools">
+          <div class="tool-cluster">
+            <button id="pen" class="btn-primary">Pensil</button>
+            <button id="er" class="btn-ghost">Penghapus</button>
+            <button id="cl" class="btn-ghost btn-danger-subtle">Bersihkan</button>
+          </div>
+          <button id="sb" class="btn-emerald">Nilai Gambar ✓</button>
+        </div>
+
+        <!-- ALAT MODE TELEPON SKETSA -->
+        <div id="tp-tools" class="tp-tools hid">
+          <div class="tp-row">
+            <div class="tp-palette" id="tp-pal"></div>
+            <div class="tp-sizes" id="tp-sz"></div>
+          </div>
+          <div class="tp-row">
+            <div class="tool-cluster">
+              <button type="button" id="tp-undo" class="btn-ghost btn-sm">↶ Urungkan</button>
+              <button type="button" id="tp-clr" class="btn-ghost btn-sm btn-danger-subtle">Bersihkan</button>
+            </div>
+            <small id="tp-note" class="tp-note"></small>
+          </div>
+        </div>
+        <div id="tp-act" class="toolbar hid"><span></span><button type="button" id="tp-done" class="btn-emerald">Selesai ✓</button></div>
+        <form id="tp-form" class="chat-form tp-form hid">
+          <input id="tp-in" maxlength="100" autocomplete="off" placeholder="Tulis di sini...">
+          <button id="tp-send" class="btn-emerald">Kirim ✓</button>
+        </form>
+      </div>
+
+      <!-- SIDEBAR INFORMASI & SKOR -->
+      <aside id="side">
+        <div class="glass-panel status-panel">
+          <div id="info" class="status-text"></div>
+
+          <div id="rs" class="result-drawer hid">
+            <div class="accuracy-meter">
+              <span class="meter-title">TINGKAT KEMIRIPAN</span>
+              <div id="sc" class="score-readout"></div>
+            </div>
+
+            <div class="reference-card">
+              <canvas id="rf" width="400" height="400"></canvas>
+              <span>Bentuk Referensi Asli</span>
+            </div>
+
+            <button id="nx" class="btn-primary btn-block">Ronde Berikutnya →</button>
+          </div>
+        </div>
+
+        <!-- PANEL MULTIPLAYER -->
+        <div class="glass-panel mp-panel hid" id="mp">
+          <div class="mp-controls" id="mp-ctl">
+            <div class="control-block">
+              <span class="control-label">Mode Permainan</span>
+              <div class="seg" id="gm-seg"></div>
+            </div>
+            <div id="tp-cfg" class="tp-cfg hid">
+              <div class="control-block"><span class="control-label">Kalimat Awal</span><div class="seg" id="ts-seg"></div></div>
+              <div class="control-block"><span class="control-label">Waktu Menggambar</span><div class="seg" id="td-seg"></div></div>
+              <div class="control-block"><span class="control-label">Waktu Menulis</span><div class="seg" id="tw-seg"></div></div>
+            </div>
+            <div class="control-block" id="cb-mg">
+              <span class="control-label">Mode Pemilihan</span>
+              <div class="seg" id="mg-seg"></div>
+            </div>
+            <div class="control-block" id="cb-sg">
+              <span class="control-label">Kategori</span>
+              <div class="seg" id="sg"></div>
+            </div>
+            <div class="control-block" id="cb-rg">
+              <span class="control-label">Putaran</span>
+              <div class="seg" id="rg"></div>
+            </div>
+          </div>
+
+          <div class="player-section">
+            <span class="control-label">Daftar Pemain</span>
+            <ul id="pl"></ul>
+          </div>
+
+          <div class="chat-section" id="chat-sec">
+            <ul id="chat"></ul>
+            <form id="gf" class="chat-form">
+              <input id="gi" placeholder="Ketik jawaban tebakan..." autocomplete="off">
+              <button class="btn-primary">Kirim</button>
+            </form>
+          </div>
+
+          <button id="st" class="btn-emerald btn-block hid" style="margin-top:12px">Mulai Permainan</button>
+        </div>
+
+        <button class="btn-ghost btn-block quit-btn" id="bq">Keluar ke Menu Utama</button>
+      </aside>
+    </section>
+
+    <!-- PENGUNGKAPAN ALBUM (TELEPON SKETSA) -->
+    <section id="rv" class="view-enter hid">
+      <div class="glass-panel rv-head">
+        <div>
+          <span class="eyebrow" id="rv-eb">ALBUM</span>
+          <h2 id="rv-title">Album</h2>
+        </div>
+        <div class="rv-ctl">
+          <button type="button" id="rv-save" class="btn-ghost btn-sm">Simpan Album (PNG)</button>
+          <label class="rv-auto hid" id="rv-autol"><input type="checkbox" id="rv-auto"> Putar otomatis</label>
+          <button type="button" id="rv-next" class="btn-primary hid">Berikutnya ▶</button>
+        </div>
+      </div>
+      <div id="rv-list" class="rv-list"></div>
+      <p id="rv-wait" class="status-msg"></p>
+      <div class="rv-react-bar"><span class="control-label">Beri reaksi</span><div id="rv-react" class="rv-react"></div></div>
+    </section>
+
+    <footer class="site-footer">
+      <span>&copy; 2026 Kelompok 7 &mdash; Hak cipta dilindungi.</span>
+    </footer>
+  </main>
+
+  <!-- POP-UP SELAMAT / PEMENANG & POIN NILAI -->
+  <div id="win-modal" class="modal-backdrop hid" role="dialog" aria-modal="true" aria-labelledby="win-title">
+    <div class="glass-panel modal-card">
+      <div class="modal-badge" id="win-badge">PERMAINAN SELESAI</div>
+      <h2 id="win-title">Selamat!</h2>
+      <p id="win-sub" class="modal-sub"></p>
+
+      <div class="win-score-box">
+        <span class="meter-title" id="win-score-label">POIN NILAI</span>
+        <div id="win-points" class="win-points-value">0</div>
+        <div id="win-extra" class="win-extra-info"></div>
+      </div>
+
+      <ul id="win-lb" class="win-leaderboard hid"></ul>
+
+      <div class="modal-actions">
+        <button id="win-again" class="btn-emerald hid">Main Lagi</button>
+        <button id="win-menu" class="btn-primary">Kembali ke Menu Utama</button>
+      </div>
+    </div>
+  </div>
+
+<script src="https://cdn.ably.com/lib/ably.min-2.js"></script>
+<script src="room.js"></script>
+<script src="online.js"></script>
+<script src="telepon.js"></script>
+<script>
+const $=s=>document.getElementById(s),cv=$('cv'),x=cv.getContext('2d');
+const M=['#8f8f8f','#d6d6d6','#8f8f8f'];
+const gd=(c,x0,y0,x1,y1,s)=>{const g=c.createLinearGradient(x0,y0,x1,y1);s.forEach((v,i)=>g.addColorStop(i/(s.length-1),v));return g};
+const rr=(c,x,y,w,h,r,f)=>{c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=f;c.fill()};
+const ci=(c,x,y,r,f)=>{c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=f;c.fill()};
+const el=(c,x,y,a,b,f)=>{c.beginPath();c.ellipse(x,y,a,b,0,0,7);c.fillStyle=f;c.fill()};
+const pg=(c,f,...a)=>{c.beginPath();c.moveTo(a[0],a[1]);for(let i=2;i<a.length;i+=2)c.lineTo(a[i],a[i+1]);c.closePath();c.fillStyle=f;c.fill()};
+const sl=(c,w,k,...a)=>{c.lineWidth=w;c.strokeStyle=k;c.lineCap=c.lineJoin='round';c.beginPath();c.moveTo(a[0],a[1]);for(let i=2;i<a.length;i+=2)c.lineTo(a[i],a[i+1]);c.stroke()};
+const HL=(c,x,y,w,h=8)=>rr(c,x,y,w,h,2,gd(c,x,y,x,y+h,M)),VL=(c,x,y,h,w=8)=>rr(c,x,y,w,h,2,gd(c,x,y,x+w,y,M));
+const R={
+resistor:['Resistor',c=>{const g=gd(c,0,155,0,245,['#c9a063','#e8cd96','#b58a4c']);HL(c,20,196,90);HL(c,290,196,90);rr(c,130,170,140,60,6,g);rr(c,100,155,60,90,26,g);rr(c,240,155,60,90,26,g);
+ [[150,'#7a3b10'],[178,'#111'],[206,'#c0392b'],[258,'#d4af37']].forEach(([x,k])=>rr(c,x,x>250?158:172,13,x>250?84:56,0,k))}],
+kapasitor:['Kapasitor',c=>{VL(c,168,290,80);VL(c,222,290,60);rr(c,130,100,140,200,14,gd(c,130,0,270,0,['#173a8f','#3a63d6','#173a8f']));rr(c,224,100,32,200,0,'#d9dde6');el(c,200,100,70,16,'#b8bec9')}],
+dioda:['Dioda',c=>{HL(c,20,196,360);rr(c,125,160,150,80,10,'#252525');rr(c,225,160,26,80,0,'#c9c9c9')}],
+led:['LED',c=>{VL(c,172,270,100);VL(c,222,270,70);c.beginPath();c.arc(200,170,68,Math.PI,0);c.lineTo(268,262);c.lineTo(132,262);c.closePath();c.fillStyle=gd(c,132,0,268,0,['#b71c1c','#ff5252','#b71c1c']);c.fill();rr(c,122,258,156,20,4,'#a01818')}],
+transistor:['Transistor',c=>{[160,196,232].forEach(x=>VL(c,x,250,120));c.beginPath();c.arc(200,160,60,Math.PI,0);c.lineTo(260,255);c.lineTo(140,255);c.closePath();c.fillStyle='#262626';c.fill();rr(c,200,160,60,95,0,'#3c3c3c')}],
+induktor:['Induktor',c=>{HL(c,20,196,90);HL(c,290,196,90);rr(c,95,140,210,120,14,'#222');for(let i=0;i<8;i++)rr(c,108+i*24,140,14,120,5,'#d98a3d')}],
+baterai:['Baterai',c=>{rr(c,310,182,34,36,6,gd(c,310,0,344,0,M));rr(c,50,140,270,120,18,gd(c,0,140,0,260,['#1c1c1c','#4a4a4a','#1c1c1c']));rr(c,50,140,150,120,[18,0,0,18],gd(c,0,140,0,260,['#c47a00','#f5b82e','#c47a00']));rr(c,38,170,24,60,5,gd(c,38,0,62,0,M))}],
+saklar:['Saklar',c=>{VL(c,148,310,60,14);VL(c,238,310,60,14);rr(c,100,230,200,90,10,'#2d2d2d');rr(c,140,196,120,44,8,gd(c,140,0,260,0,M));pg(c,gd(c,188,0,212,0,M),186,200,214,200,224,70,176,70);ci(c,200,58,24,gd(c,176,0,224,0,M))}],
+relay:['Relay',c=>{[110,160,230,280].forEach(x=>VL(c,x,280,70,10));rr(c,80,110,240,172,10,'#2a5ea8');rr(c,100,130,200,70,4,'#d7dee8');rr(c,100,215,70,40,4,'#1b3f78')}],
+potensiometer:['Potensiometer',c=>{[150,196,242].forEach(x=>VL(c,x,290,80,10));rr(c,115,210,170,86,8,gd(c,0,210,0,296,['#2a6bb5','#3d86d8','#2a6bb5']));ci(c,200,130,78,gd(c,122,0,278,0,['#1b1b1b','#4a4a4a','#1b1b1b']));pg(c,'#e0e0e0',193,62,207,62,207,126,193,126)}],
+ic:['IC',c=>{for(let i=0;i<4;i++){const x=120+i*50;rr(c,x,95,16,50,3,gd(c,x,0,x+16,0,M));rr(c,x,255,16,50,3,gd(c,x,0,x+16,0,M))}rr(c,95,140,210,120,8,'#1f1f1f');ci(c,125,170,7,'#555');rr(c,150,190,110,14,2,'#444')}],
+sekering:['Sekering',c=>{rr(c,95,160,210,80,16,'#c9dbe6');sl(c,3,'#555',110,200,160,215,200,190,240,215,290,200);rr(c,75,152,50,96,8,'#c8a24a');rr(c,275,152,50,96,8,'#c8a24a')}],
+lampu:['Lampu',c=>{const g=gd(c,105,0,295,0,['#f3c64b','#fff1a6','#f3c64b']);ci(c,200,145,95,g);pg(c,g,165,215,235,215,225,275,175,275);sl(c,4,'#c0392b',170,150,185,120,200,150,215,120,230,150);rr(c,165,272,70,78,10,gd(c,165,0,235,0,M));rr(c,165,292,70,6,0,'#777');rr(c,165,316,70,6,0,'#777');rr(c,185,350,30,20,10,'#444')}],
+motor:['Motor',c=>{rr(c,300,185,64,30,4,gd(c,0,185,0,215,M));rr(c,70,120,230,160,16,gd(c,0,120,0,280,['#8a8a8a','#d0d0d0','#8a8a8a']));rr(c,280,150,26,100,4,'#6d6d6d');rr(c,92,100,14,28,2,'#c98a3a');rr(c,130,100,14,28,2,'#c98a3a')}],
+transformator:['Transformator',c=>{[110,160,230,280].forEach(x=>VL(c,x,285,70,10));rr(c,70,110,260,175,6,'#4b4b4b');rr(c,110,135,180,125,8,'#c9772b');rr(c,175,110,50,175,0,'#333')}],
+speaker:['Speaker',c=>{rr(c,40,40,320,320,28,'#262626');ci(c,200,200,130,'#3a3a3a');ci(c,200,200,105,gd(c,95,95,305,305,['#5a5a5a','#2e2e2e']));ci(c,200,200,40,'#161616');[[65,65],[335,65],[65,335],[335,335]].forEach(([x,y])=>ci(c,x,y,9,'#999'))}],
+antena:['Antena',c=>{rr(c,170,300,60,70,8,'#222');rr(c,182,190,36,115,5,gd(c,182,0,218,0,M));rr(c,191,110,18,85,4,gd(c,191,0,209,0,M));rr(c,196,40,8,75,3,gd(c,196,0,204,0,M));ci(c,200,38,9,'#d6d6d6')}],
+voltmeter:['Voltmeter',c=>{rr(c,60,80,280,230,14,'#2b2b2b');rr(c,85,102,230,150,8,'#f3e9c6');c.lineWidth=4;c.strokeStyle='#222';c.beginPath();c.arc(200,235,95,Math.PI*1.2,Math.PI*1.8);c.stroke();sl(c,5,'#c0392b',200,235,245,150);ci(c,200,235,12,'#222');ci(c,140,285,12,'#c33');ci(c,260,285,12,'#222')}],
+zener:['Zener',c=>{HL(c,20,196,360);rr(c,120,165,160,70,32,gd(c,0,165,0,235,['#c4501c','#f08a3c','#c4501c']));rr(c,222,165,16,70,0,'#111')}],
+kristal:['Kristal',c=>{VL(c,172,235,125);VL(c,220,235,125);rr(c,100,120,200,120,50,gd(c,0,120,0,240,['#9a9a9a','#e0e0e0','#9a9a9a']));rr(c,96,222,208,18,3,'#777')}],
+ldr:['LDR',c=>{VL(c,172,250,115);VL(c,220,250,115);ci(c,200,175,85,'#d99b52');ci(c,200,175,70,'#f4e8d1');sl(c,8,'#b5382a',150,150,250,150,150,175,250,175,150,200,250,200)}],
+termistor:['Termistor',c=>{VL(c,172,240,120);VL(c,220,240,120);ci(c,200,175,72,gd(c,130,110,270,240,['#1e4d2b','#2e7d32','#14361d']))}],
+mosfet:['MOSFET',c=>{[145,195,245].forEach(x=>VL(c,x,245,120,10));rr(c,120,115,160,135,8,'#222');rr(c,120,75,160,42,4,gd(c,120,0,280,0,M));ci(c,200,96,14,'#fff')}],
+optocoupler:['Optocoupler',c=>{[145,245].forEach(x=>{rr(c,x,95,18,45,3,gd(c,x,0,x+18,0,M));rr(c,x,260,18,45,3,gd(c,x,0,x+18,0,M))});rr(c,115,135,170,130,8,'#f0f0f0');ci(c,145,165,8,'#999')}],
+sevensegment:['Seven Segment',c=>{rr(c,105,65,190,270,12,'#1e1e1e');[[145,92,110,16],[145,192,110,16],[145,292,110,16]].forEach(([x,y,w,h])=>rr(c,x,y,w,h,6,'#ff2a2a'));[[132,108,16,82],[252,108,16,82],[132,208,16,82],[252,208,16,82]].forEach(([x,y,w,h])=>rr(c,x,y,w,h,6,'#ff2a2a'));ci(c,278,302,10,'#ff2a2a')}],
+lcd:['LCD',c=>{rr(c,40,105,320,190,10,'#1b5e20');rr(c,62,130,276,125,6,'#7cb342');for(let i=0;i<16;i++)ci(c,68+i*17,116,4,'#d4af37')}],
+servo:['Servo',c=>{rr(c,100,135,200,165,10,'#1976d2');rr(c,75,175,250,24,4,'#1565c0');rr(c,165,95,70,42,8,'#1976d2');rr(c,115,76,170,20,10,'#f5f5f5');ci(c,200,86,12,'#999')}],
+stepper:['Stepper',c=>{rr(c,95,95,210,210,16,'#333');rr(c,115,115,170,170,12,'#bdbdbd');ci(c,200,200,62,'#757575');ci(c,200,200,22,gd(c,178,0,222,0,M));[[115,115],[285,115],[115,285],[285,285]].forEach(([x,y])=>ci(c,x,y,8,'#222'))}],
+sensorultrasonik:['Sensor Ultrasonik',c=>{rr(c,55,120,290,150,10,'#0d47a1');ci(c,135,195,56,'#cfd8dc');ci(c,135,195,42,'#37474f');ci(c,265,195,56,'#cfd8dc');ci(c,265,195,42,'#37474f');[165,188,211,234].forEach(x=>VL(c,x,270,45,6))}],
+sensordht:['Sensor Suhu',c=>{[145,180,215,250].forEach(x=>VL(c,x,265,70,7));rr(c,125,95,150,175,10,'#0288d1');for(let r=0;r<4;r++)for(let k=0;k<4;k++)rr(c,145+k*30,115+r*32,18,18,3,'#01579b')}],
+mikrokontroler:['Mikrokontroler',c=>{for(let i=0;i<8;i++){const x=92+i*30;rr(c,x,125,10,36,2,gd(c,x,0,x+10,0,M));rr(c,x,239,10,36,2,gd(c,x,0,x+10,0,M))}rr(c,70,155,260,90,6,'#1c1c1c');ci(c,92,180,7,'#555')}],
+kapasitorkeramik:['Kapasitor Keramik',c=>{VL(c,172,240,120);VL(c,220,240,120);el(c,200,175,78,68,gd(c,130,110,270,240,['#d87a28','#f5a642','#b85d14']))}],
+diodabridge:['Dioda Bridge',c=>{[115,170,225,280].forEach(x=>VL(c,x,255,100,10));rr(c,85,110,230,150,14,'#222');pg(c,'#222',265,110,315,110,315,155);rr(c,272,110,43,43,0,'#080d14')}],
+buzzer:['Buzzer',c=>{VL(c,175,265,90,8);VL(c,217,265,90,8);ci(c,200,180,95,'#212121');ci(c,200,180,22,'#757575')}],
+joystick:['Joystick',c=>{rr(c,110,165,180,140,12,'#2e7d32');rr(c,135,145,130,130,10,'#616161');rr(c,190,85,20,75,4,'#9e9e9e');el(c,200,78,68,26,'#1c1c1c')}],
+keypad:['Keypad',c=>{rr(c,95,65,210,270,12,'#263238');for(let r=0;r<4;r++)for(let k=0;k<4;k++)rr(c,116+k*44,88+r*56,34,42,6,k==3?'#d32f2f':'#1976d2')}],
+relaymodul:['Modul Relay',c=>{rr(c,75,115,250,170,10,'#c62828');rr(c,135,135,165,120,8,'#0277bd');rr(c,85,145,35,95,4,'#2e7d32')}],
+regulator:['Regulator Tegangan',c=>{[155,195,235].forEach(x=>VL(c,x,265,95,9));rr(c,125,85,150,55,4,gd(c,125,0,275,0,M));ci(c,200,112,16,'#fff');rr(c,125,135,150,130,6,'#212121')}],
+amperemeter:['Amperemeter',c=>{rr(c,60,80,280,230,14,'#2b2b2b');rr(c,85,102,230,150,8,'#e3f2fd');c.lineWidth=4;c.strokeStyle='#222';c.beginPath();c.arc(200,235,95,Math.PI*1.2,Math.PI*1.8);c.stroke();sl(c,5,'#1565c0',200,235,160,150);ci(c,200,235,12,'#222');ci(c,140,285,12,'#c33');ci(c,260,285,12,'#222')}],
+ledrgb:['LED RGB',c=>{[155,182,210,238].forEach((x,i)=>VL(c,x,265,75+i*8,6));c.beginPath();c.arc(200,170,68,Math.PI,0);c.lineTo(268,262);c.lineTo(132,262);c.closePath();c.fillStyle=gd(c,132,120,268,240,['#ff1744','#00e676','#2979ff']);c.fill();rr(c,122,258,156,18,4,'#cfd8dc')}],
+pushbutton:['Push Button',c=>{[125,263].forEach(x=>{VL(c,x,145,30,12);VL(c,x,245,30,12)});rr(c,130,140,140,120,10,'#bdbdbd');rr(c,142,152,116,96,6,'#212121');ci(c,200,200,32,'#37474f')}],
+dipswitch:['DIP Switch',c=>{rr(c,95,125,210,150,8,'#d32f2f');for(let i=0;i<4;i++){rr(c,120+i*44,150,24,100,4,'#8e0000');rr(c,122+i*44,154,20,42,3,'#f5f5f5')}}],
+varistor:['Varistor',c=>{VL(c,172,245,115);VL(c,220,245,115);ci(c,200,175,78,gd(c,125,105,275,245,['#1565c0','#42a5f5','#0d47a1']))}],
+triac:['Triac',c=>{[155,195,235].forEach(x=>VL(c,x,265,95,9));rr(c,125,85,150,55,4,gd(c,125,0,275,0,M));ci(c,200,112,16,'#fff');rr(c,125,135,150,130,6,'#263238')}],
+heatsink:['Heatsink',c=>{rr(c,75,245,250,45,4,gd(c,75,0,325,0,['#1c1c1c','#424242','#1c1c1c']));for(let i=0;i<7;i++)rr(c,82+i*36,105,18,145,3,'#2b2b2b')}]
+};
+const KOMP=Object.keys(R);
+Object.assign(R,{
+solder:['Solder',c=>{c.save();c.translate(200,200);c.rotate(-.55);rr(c,-185,-30,175,60,22,gd(c,0,-30,0,30,['#a61c1c','#e53935','#a61c1c']));rr(c,-10,-22,30,44,4,'#555');rr(c,20,-11,120,22,4,gd(c,0,-11,0,11,M));pg(c,'#8a8a8a',140,-11,195,-3,195,3,140,11);c.restore()}],
+multimeter:['Multimeter',c=>{rr(c,95,35,210,330,24,'#f2c200');rr(c,120,62,160,72,8,'#8fa88f');[120,170,220].forEach(x=>rr(c,x,150,40,16,5,'#444'));ci(c,200,235,58,'#262626');pg(c,'#fff',195,190,205,190,205,230,195,230);ci(c,200,235,16,'#999');[150,200,250].forEach(x=>ci(c,x,335,14,'#222'))}],
+obeng:['Obeng',c=>{c.save();c.translate(200,200);c.rotate(-.6);rr(c,-185,-34,150,68,26,'#e08a00');[-150,-120,-90].forEach(x=>rr(c,x,-34,12,68,0,'#222'));rr(c,-35,-14,30,28,4,'#555');rr(c,-5,-8,185,16,4,gd(c,0,-8,0,8,M));pg(c,'#8a8a8a',180,-8,205,-14,205,14,180,8);c.restore()}],
+tang:['Tang',c=>{pg(c,'#c62828',190,228,215,215,150,388,100,372);pg(c,'#c62828',210,228,185,215,250,388,300,372);pg(c,gd(c,130,0,270,0,M),155,60,245,60,268,125,238,222,162,222,132,125);rr(c,196,62,8,88,3,'#444');ci(c,200,222,15,'#666')}],
+osiloskop:['Osiloskop',c=>{rr(c,70,325,40,14,3,'#222');rr(c,290,325,40,14,3,'#222');rr(c,45,75,310,255,16,'#3b4d5e');rr(c,70,100,190,160,10,'#0b1b12');sl(c,4,'#39ff7a',85,185,110,130,135,240,160,130,185,240,210,130,245,185);[130,195,260].forEach(y=>ci(c,305,y,22,'#cfcfcf'))}],
+breadboard:['Breadboard',c=>{rr(c,40,95,320,210,10,'#dcdcdc');rr(c,40,192,320,16,0,'#9a9a9a');rr(c,60,106,280,5,0,'#d33');rr(c,60,116,280,5,0,'#36c');rr(c,60,274,280,5,0,'#36c');rr(c,60,284,280,5,0,'#d33');for(let i=0;i<14;i++)for(const y of[140,160,236,256])rr(c,62+i*19,y,7,7,1,'#444')}],
+kabel:['Kabel',c=>{c.beginPath();c.moveTo(70,300);c.bezierCurveTo(70,150,330,250,330,100);c.lineWidth=14;c.strokeStyle='#d32f2f';c.lineCap='round';c.stroke();rr(c,48,300,44,56,4,'#222');rr(c,62,352,16,30,2,gd(c,62,0,78,0,M));rr(c,308,44,44,56,4,'#222');rr(c,322,18,16,30,2,gd(c,322,0,338,0,M))}],
+pinset:['Pinset',c=>{[[120,190],[280,210]].forEach(([x,t])=>{c.beginPath();c.moveTo(200,50);c.quadraticCurveTo(x,200,t,372);c.lineWidth=16;c.strokeStyle='#b4b4b4';c.lineCap='round';c.stroke()});rr(c,184,34,32,44,8,'#8f8f8f')}],
+arduino:['Arduino',c=>{rr(c,55,100,300,200,10,'#0b7a8c');rr(c,20,125,70,62,4,gd(c,0,125,0,187,M));rr(c,20,222,64,52,4,'#222');rr(c,85,108,230,16,2,'#222');rr(c,85,276,230,16,2,'#222');rr(c,160,165,150,52,4,'#222');rr(c,110,160,36,30,4,gd(c,0,160,0,190,M))}],
+stopkontak:['Stopkontak',c=>{rr(c,70,70,260,260,26,'#dcdcdc');ci(c,200,200,92,'#bdbdbd');ci(c,200,200,80,'#e8e8e8');ci(c,165,200,17,'#222');ci(c,235,200,17,'#222');rr(c,92,180,16,40,3,'#8a8a8a');rr(c,292,180,16,40,3,'#8a8a8a')}],
+timahsolder:['Timah Solder',c=>{rr(c,125,95,150,210,12,'#1976d2');rr(c,110,80,180,24,6,'#212121');rr(c,110,296,180,24,6,'#212121');for(let i=0;i<11;i++)rr(c,125,112+i*16,150,11,2,gd(c,125,0,275,0,M));sl(c,8,'#b0bec5',275,150,330,130,350,80)}],
+penyedottimah:['Penyedot Timah',c=>{rr(c,165,115,70,185,10,gd(c,165,0,235,0,['#1565c0','#42a5f5','#0d47a1']));rr(c,188,55,24,65,4,gd(c,188,0,212,0,M));rr(c,175,45,50,18,6,'#212121');pg(c,'#eceff1',175,300,225,300,210,360,190,360)}],
+powersupply:['Power Supply',c=>{rr(c,55,85,290,230,14,'#37474f');rr(c,85,115,105,65,6,'#111');rr(c,210,115,105,65,6,'#111');[115,175,235].forEach(x=>ci(c,x,225,22,'#cfd8dc'));ci(c,120,280,12,'#d32f2f');ci(c,170,280,12,'#111')}],
+functiongenerator:['Function Generator',c=>{rr(c,50,95,300,210,12,'#455a64');rr(c,75,120,140,85,6,'#004d40');sl(c,4,'#00e676',88,162,115,162,115,135,145,135,145,190,175,190,175,162,202,162);[255,305].forEach(x=>{ci(c,x,145,20,'#eceff1');ci(c,x,215,20,'#eceff1')})}],
+pcb:['PCB',c=>{rr(c,65,85,270,230,10,'#2e7d32');sl(c,6,'#81c784',95,125,180,125,220,165,295,165);sl(c,6,'#81c784',95,255,160,255,200,215,295,215);[[95,125],[295,165],[95,255],[295,215],[180,125],[200,215]].forEach(([x,y])=>{ci(c,x,y,13,'#ffd54f');ci(c,x,y,5,'#2e7d32')})}],
+kaca_pembesar:['Kaca Pembesar',c=>{rr(c,135,310,130,35,8,'#263238');VL(c,194,210,105,12);ci(c,200,145,82,'#90a4ae');ci(c,200,145,68,'#e1f5fe')}],
+tespen:['Tespen',c=>{c.save();c.translate(200,200);c.rotate(-.6);rr(c,-175,-22,185,44,12,'rgba(255,179,0,0.85)');rr(c,-130,-10,95,20,4,'#ff5722');rr(c,10,-7,145,14,2,gd(c,0,-7,0,7,M));pg(c,'#78909c',155,-7,185,-11,185,11,155,7);c.restore()}],
+tangcrimping:['Tang Crimping',c=>{pg(c,'#1976d2',185,215,215,215,140,380,95,365);pg(c,'#1976d2',215,215,185,215,260,380,305,365);rr(c,150,75,100,145,14,'#37474f');rr(c,175,115,50,35,4,'#111');ci(c,200,195,14,'#90a4ae')}],
+heatgun:['Heat Gun',c=>{rr(c,115,115,185,80,18,'#f57c00');rr(c,60,130,60,50,6,gd(c,60,0,120,0,M));pg(c,'#e65100',215,190,275,190,255,320,195,320)}],
+logic_analyzer:['Logic Analyzer',c=>{rr(c,115,95,170,210,14,'#212121');rr(c,140,125,120,75,6,'#37474f');for(let i=0;i<8;i++)rr(c,132+i*18,300,10,32,2,'#ffd54f')}]
+});
+const POOL={k:KOMP,a:Object.keys(R).filter(k=>!KOMP.includes(k)),s:Object.keys(R)},CAT={k:'Komponen',a:'Alat',s:'Semuanya'};
+function ic(cn,id){R[id][1](cn.getContext('2d'))}
+const IM={};Object.keys(R).forEach(id=>{const i=new Image();i.onload=()=>IM[id]=i;i.src='gambar/'+id+'.png'});
+function dr(cn,id){const c=cn.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,400,400);c.lineCap=c.lineJoin='round';if(IM[id]){const i=IM[id],s=Math.min(360/i.width,360/i.height);c.drawImage(i,200-i.width*s/2,200-i.height*s/2,i.width*s,i.height*s)}else R[id][1](c)}
+
+function G(cn,n=40,ed){const W=cn.width,d=cn.getContext('2d').getImageData(0,0,W,W).data,p=[],q=(k,o)=>Math.abs(d[k]-d[k+o])+Math.abs(d[k+1]-d[k+o+1])+Math.abs(d[k+2]-d[k+o+2])>70;let a=W,b=W,e=0,f=0;
+ for(let i=0;i<W*W;i++){const k=i*4,X=i%W,Y=i/W|0;if(ed?(X<W-1&&Y<W-1&&(q(k,4)||q(k,4*W))):d[k]+d[k+1]+d[k+2]<500){p.push(X,Y);a=Math.min(a,X);b=Math.min(b,Y);e=Math.max(e,X);f=Math.max(f,Y)}}
+ const g=new Uint8Array(n*n),sx=(n-6)/Math.max(e-a,1),sy=(n-6)/Math.max(f-b,1);
+ for(let i=0;i<p.length;i+=2)g[((3+(p[i+1]-b)*sy)|0)*n+((3+(p[i]-a)*sx)|0)]=1;return g}
+const D=(g,n=40,r=2)=>{const o=new Uint8Array(n*n);for(let i=0;i<n*n;i++)if(g[i])for(let y=-r;y<=r;y++)for(let z=-r;z<=r;z++){const Y=(i/n|0)+y,Q=i%n+z;if(Y>=0&&Y<n&&Q>=0&&Q<n)o[Y*n+Q]=1}return o};
+function sim(u,r){const a=G(u),b=G(r,40,1),da=D(a),db=D(b);let ca=0,cb=0,pa=0,pb=0;
+ for(let i=0;i<1600;i++){if(a[i]){ca++;pa+=db[i]}if(b[i]){cb++;pb+=da[i]}}
+ if(!ca)return 0;return Math.round(Math.min(1,pa/ca*pb/cb)*100)}
+
+let ac,mg,sg,ms=1,fe=1,nt=0,stp=0;
+const mf=m=>440*2**((m-69)/12),CH=[[57,60,64],[53,57,60],[48,52,55],[55,59,62]];
+function note(f,t,d,ty,g,o){const s=ac.createOscillator(),e=ac.createGain();s.type=ty;s.frequency.value=f;e.gain.setValueAtTime(g,t);e.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(e);e.connect(o);s.start(t);s.stop(t+d)}
+function sched(){if(!ms)return;while(nt<ac.currentTime+.3){const ch=CH[(stp>>3)&3],i=stp&7;note(mf(ch[[0,1,2,1,2,1,2,1][i]]+12),nt,.2,'square',.5,mg);if(i%4==0)note(mf(ch[0]-12),nt,.5,'triangle',.9,mg);nt+=.25;stp++}}
+function init(){if(ac)return;ac=new(window.AudioContext||window.webkitAudioContext)();mg=ac.createGain();mg.gain.value=.05;mg.connect(ac.destination);sg=ac.createGain();sg.gain.value=.25;sg.connect(ac.destination);nt=ac.currentTime+.1;setInterval(sched,100)}
+const S={click:[[660,0,.05,'square',.4]],tick:[[900,0,.05,'square',.3]],go:[[392,0,.1],[587,.1,.15]],ok:[[523,0,.1],[659,.09,.1],[784,.18,.1],[1047,.27,.25]],bad:[[196,0,.15,'sawtooth',.4],[147,.13,.3,'sawtooth',.4]],end:[[784,0,.12],[659,.12,.12],[523,.24,.3]],win:[[523,0,.15],[523,.15,.15],[523,.3,.15],[659,.45,.15],[784,.6,.5]]};
+function sfx(n){if(!ac||!fe)return;const t=ac.currentTime;S[n].forEach(([f,d,l,ty,g])=>note(f,t+d,l,ty||'triangle',g||.6,sg))}
+addEventListener('pointerdown',init,{once:true});
+document.addEventListener('click',e=>{if(e.target.closest('button'))sfx('click')});
+$('mu').onclick=()=>{ms=!ms;$('mu').textContent='Musik: '+(ms?'nyala':'mati');if(ms&&ac){nt=ac.currentTime+.1}};
+$('fx').onclick=()=>{fe=!fe;$('fx').textContent='Efek: '+(fe?'nyala':'mati')};
+
+let can=false,tool='pen',lp=null,ws=0,tmr,my='',solo=null,soloRounds=5,soloMode='acak',isHost=false;
+const send=o=>ws&&ws.readyState==1&&ws.send(JSON.stringify(o));
+const reset=()=>{x.fillStyle='#fff';x.fillRect(0,0,400,400)};
+function seg(a,b,e){x.strokeStyle=e?'#fff':'#000';x.lineWidth=e?28:8;x.lineCap='round';x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke()}
+const pt=e=>{const r=cv.getBoundingClientRect();return[((e.clientX-r.left)*400/r.width)|0,((e.clientY-r.top)*400/r.height)|0]};
+function mv(a,b){const e=tool=='er'?1:0;seg(a,b,e);send({t:'s',a,b,e})}
+cv.onpointerdown=e=>{if(!can)return;cv.setPointerCapture(e.pointerId);lp=pt(e);if(TP.on)TP.down(lp);else mv(lp,lp)};
+cv.onpointermove=e=>{if(lp){const p=pt(e);if(TP.on)TP.move(p);else mv(lp,p);lp=p}};
+cv.onpointerup=cv.onpointercancel=()=>{if(TP.on)TP.up();lp=null};
+$('pen').onclick=()=>{tool='pen';$('pen').className='btn-primary';$('er').className='btn-ghost'};
+$('er').onclick=()=>{tool='er';$('er').className='btn-primary';$('pen').className='btn-ghost'};
+$('cl').onclick=()=>{if(can){reset();send({t:'c'})}};
+reset();
+
+function show(id){['menu','cat','join','game','rv'].forEach(k=>$(k).classList.toggle('hid',k!=id))}
+function closeWinModal(){$('win-modal').classList.add('hid');stopConfetti()}
+function openWinModal({badge,title,sub,scoreLabel,points,extra,leaderboard,canReplay,unit}){
+  $('win-badge').textContent=badge||'PERMAINAN SELESAI';
+  $('win-title').textContent=title||'Selamat!';
+  $('win-sub').textContent=sub||'';
+  $('win-score-label').textContent=scoreLabel||'POIN NILAI';
+  $('win-points').textContent=points;
+  $('win-extra').textContent=extra||'';
+  const lb=$('win-lb');
+  if(leaderboard&&leaderboard.length){
+    lb.innerHTML='';
+    leaderboard.forEach((item,idx)=>{
+      const li=document.createElement('li');
+      if(idx===0)li.className='top-rank';
+      const a=document.createElement('span'),b=document.createElement('span'),c=document.createElement('strong');
+      a.className='rank-num';a.textContent='#'+(idx+1);b.className='rank-name';b.textContent=item[0];c.className='rank-pts';c.textContent=item[1]+' '+(unit||'poin');
+      li.append(a,b,c);
+      lb.append(li);
+    });
+    lb.classList.remove('hid');
+  }else{
+    lb.innerHTML='';
+    lb.classList.add('hid');
+  }
+  $('win-again').classList.toggle('hid',!canReplay);
+  $('win-modal').classList.remove('hid');
+  confetti();
+}
+
+function timer(s,f){clearInterval(tmr);let t=s;const u=()=>{$('tm').textContent=t+'s';$('tm').classList.toggle('lo',t<=10);$('tf').style.width=t/s*100+'%';$('tf').className=t<=10?'lo':'';if(t<=5&&t>0)sfx('tick')};u();tmr=setInterval(()=>{t--;u();if(t<=0){clearInterval(tmr);f()}},1000)}
+function quit(){closeWinModal();TP.reset();$('pk-box').classList.add('hid');const w=ws;ws=0;w&&w.close();clearInterval(tmr);can=false;show('menu')}
+$('bq').onclick=quit;$('bb').onclick=$('bc').onclick=()=>show('menu');
+$('win-menu').onclick=quit;
+$('win-again').onclick=()=>{
+  closeWinModal();
+  if(solo){startSolo(solo.k)}
+  else if(ws&&isHost){send({t:'st'})}
+};
+
+// Solo & Pilihan Ronde Solo
+document.querySelectorAll('#solo-mode button').forEach(b=>{
+  b.onclick=()=>{
+    soloMode=b.dataset.m;
+    document.querySelectorAll('#solo-mode button').forEach(btn=>btn.className=btn==b?'btn-primary btn-sm':'btn-ghost btn-sm');
+  };
+});
+document.querySelectorAll('#solo-rounds button').forEach(b=>{
+  b.onclick=()=>{
+    soloRounds=+b.dataset.r;
+    document.querySelectorAll('#solo-rounds button').forEach(btn=>btn.className=btn==b?'btn-primary btn-sm':'btn-ghost btn-sm');
+  };
+});
+$('bs').onclick=()=>show('cat');
+[['k','transistor'],['a','multimeter'],['s','arduino']].forEach(([k,id])=>{const b=document.createElement('button'),c=document.createElement('canvas'),s=document.createElement('span'),m=document.createElement('small');c.width=c.height=400;ic(c,id);s.textContent=CAT[k];m.textContent=POOL[k].length+' soal tersedia';b.append(c,s,m);b.onclick=()=>startSolo(k);$('cs').append(b)});
+function startSolo(k){
+  closeWinModal();
+  const total=Math.min(soloRounds,POOL[k].length);
+  solo={k,used:[],i:0,pts:0,total,mode:soloMode};
+  $('mp').classList.add('hid');$('nx').classList.remove('hid');show('game');round();
+}
+function pickSoloOpts(n){
+  let pool=POOL[solo.k].filter(id=>!solo.used.includes(id));
+  if(pool.length<n){solo.used=[];pool=[...POOL[solo.k]]}
+  return [...pool].sort(()=>Math.random()-.5).slice(0,n);
+}
+function startSoloDraw(id){
+  solo.id=id;solo.used.push(id);solo.done=0;reset();can=true;
+  $('pk-box').classList.add('hid');$('rs').classList.add('hid');$('tools').classList.remove('hid');$('sb').classList.remove('hid');
+  $('wd').textContent=R[id][0];$('info').textContent=`Ronde ${solo.i+1} dari ${solo.total} • Total poin: ${solo.pts}`;timer(60,fin);
+}
+function round(){
+  if(solo.mode=='pilih'){
+    reset();can=false;clearInterval(tmr);$('tm').textContent='';$('tf').style.width='100%';$('tf').className='';
+    $('rs').classList.add('hid');$('tools').classList.add('hid');$('sb').classList.add('hid');
+    $('wd').textContent='PILIH TARGET';$('info').textContent=`Ronde ${solo.i+1} dari ${solo.total} • Pilih salah satu komponen di atas untuk digambar.`;
+    const opts=pickSoloOpts(3);$('pk-opts').innerHTML='';
+    opts.forEach(id=>{const b=document.createElement('button');b.className='choice-btn';b.textContent=R[id][0];b.onclick=()=>startSoloDraw(id);$('pk-opts').append(b)});
+    $('pk-box').classList.remove('hid');
+    return;
+  }
+  const [id]=pickSoloOpts(1);startSoloDraw(id);
+}
+function fin(){if(!solo||solo.done)return;solo.done=1;clearInterval(tmr);can=false;dr($('rf'),solo.id);const v=sim(cv,$('rf'));solo.pts+=v;
+ $('sc').textContent=v+'%';$('info').textContent=`Hasil penilaian untuk ${R[solo.id][0]}`;$('tf').style.width=0;sfx(v>=70?'ok':v>=40?'go':'bad');$('rs').classList.remove('hid');$('sb').classList.add('hid');$('nx').textContent=solo.i<solo.total-1?'Ronde berikutnya →':'Lihat hasil akhir'}
+$('sb').onclick=()=>{if(solo&&!ws)fin()};
+$('nx').onclick=()=>{
+  solo.i++;
+  if(solo.i<solo.total){round()}
+  else{
+    const avg=Math.round(solo.pts/solo.total);
+    $('rs').classList.add('hid');$('tools').classList.add('hid');
+    $('wd').textContent='Selesai!';$('tm').textContent='';
+    $('info').textContent=`Rata-rata kemiripan (${solo.total} ronde): ${avg}% • Total poin: ${solo.pts}.`;
+    sfx('win');
+    openWinModal({
+      badge:'MODE SOLO SELESAI',
+      title:'Selamat! Latihan Selesai',
+      sub:`Kamu telah menyelesaikan ${solo.total} ronde kategori ${CAT[solo.k]}.`,
+      scoreLabel:'TOTAL POIN NILAI',
+      points:solo.pts+' POIN',
+      extra:`Rata-rata kemiripan: ${avg}%`,
+      canReplay:true
+    });
+  }
+};
+
+// Multiplayer
+if(location.protocol=='file:'){$('bm').disabled=true;$('bm').querySelector('p').textContent='Buka lewat alamat website (Vercel atau vercel dev) untuk memakai mode online.'}
+$('bm').onclick=()=>show('join');
+$('bj').onclick=()=>{const n=$('nm').value.trim();if(!n){$('jm').textContent='Isi nama panggilan terlebih dahulu.';return}
+ my=n;$('jm').textContent='Menghubungkan ke server...';const w=ws=new OnlineSocket($('rm').value.trim()||'LAB',n);
+ w.onopen=()=>send({t:'j',n,r:$('rm').value.trim()||'LAB'});
+ w.onmessage=e=>on(JSON.parse(e.data));
+ w.onclose=()=>{if(ws==w){ws=0;clearInterval(tmr);can=false;TP.reset();closeWinModal();show('menu');alert(w.reason||'Koneksi ke server terputus.')}}};
+const add=(t,c)=>{const l=document.createElement('li');l.textContent=t;if(c)l.className='sys';$('chat').append(l);$('chat').scrollTop=1e5};
+$('gf').onsubmit=e=>{e.preventDefault();const v=$('gi').value.trim();if(v)send({t:'g',x:v});$('gi').value=''};
+$('st').onclick=()=>send({t:'st'});
+[['acak','Acak'],['pilih','Pilih 3']].forEach(([md,lb])=>{const b=document.createElement('button');b.textContent=lb;b.dataset.md=md;b.className='btn-ghost';b.onclick=()=>send({t:'mod',md});$('mg-seg').append(b)});
+['k','a','s'].forEach(k=>{const b=document.createElement('button');b.textContent=CAT[k];b.dataset.k=k;b.className='btn-ghost';b.onclick=()=>send({t:'cat',k});$('sg').append(b)});
+[1,2,3,5].forEach(rn=>{const b=document.createElement('button');b.textContent=rn+'x';b.dataset.rn=rn;b.className='btn-ghost';b.onclick=()=>send({t:'rnd',rn});$('rg').append(b)});
+function on(m){
+ if(TP.msg(m))return;
+ if(m.t=='x'){$('jm').textContent=m.m;const w=ws;ws=0;w&&w.close();return}
+ if(m.t=='j'){solo=null;closeWinModal();show('game');$('mp').classList.remove('hid');$('nx').classList.add('hid');$('sb').classList.add('hid');$('rs').classList.add('hid');$('tools').classList.add('hid');$('pk-box').classList.add('hid');$('chat').innerHTML='';reset();can=false;
+  $('wd').textContent='Ruang '+m.c;$('info').textContent='Menunggu pemain lain bergabung. Host dapat mengatur mode, kategori, putaran, dan memulai game.'}
+ if(m.t=='p'){isHost=(m.h==my);TP.lobby(m,isHost);$('pl').innerHTML='';[...m.p].sort((a,b)=>b[1]-a[1]).forEach(q=>{const l=document.createElement('li'),a=document.createElement('b'),n=document.createElement('span'),s=document.createElement('strong');a.className='av';a.textContent=q[0][0].toUpperCase();n.className='pn';n.textContent=q[0]+(q[2]?' (menggambar)':'')+(q[3]?' ✓':'');s.textContent=q[1];l.append(a,n,s);if(q[2])l.className='dw';if(q[3])l.className='ok';$('pl').append(l)});
+  const curMd=m.md||'acak';
+  document.querySelectorAll('#mg-seg button').forEach(b=>{b.className=b.dataset.md==curMd?'btn-primary':'btn-ghost';b.disabled=m.h!=my||m.st!=0});
+  document.querySelectorAll('#sg button').forEach(b=>{b.className=b.dataset.k==m.k?'btn-primary':'btn-ghost';b.disabled=m.h!=my||m.st!=0});
+  const curRn=m.rn||1;
+  document.querySelectorAll('#rg button').forEach(b=>{b.className=+b.dataset.rn==curRn?'btn-primary':'btn-ghost';b.disabled=m.h!=my||m.st!=0});
+  $('st').classList.toggle('hid',!(m.st==0&&m.h==my&&m.p.length>1))}
+ if(m.t=='ch'){closeWinModal();reset();clearInterval(tmr);const me=m.d==my;can=false;$('tools').classList.add('hid');$('gi').disabled=true;$('rs').classList.add('hid');
+  const rInfo=m.tot?`Ronde ${m.cur}/${m.tot} • `:'';
+  $('wd').textContent=me?'PILIH TARGET':'MENUNGGU...';
+  $('info').textContent=rInfo+(me?'Pilih salah satu dari 3 komponen untuk digambar!':m.d+' sedang memilih komponen yang akan digambar...');
+  if(me&&m.opts){$('pk-opts').innerHTML='';m.opts.forEach(([id,lbl])=>{const b=document.createElement('button');b.className='choice-btn';b.textContent=lbl;b.onclick=()=>send({t:'pk',id});$('pk-opts').append(b)});$('pk-box').classList.remove('hid')}
+  else $('pk-box').classList.add('hid');
+  timer(m.time||15,()=>{})}
+ if(m.t=='r'){closeWinModal();reset();clearInterval(tmr);$('pk-box').classList.add('hid');const me=m.d==my;can=me;$('tools').classList.toggle('hid',!me);$('gi').disabled=me;$('rs').classList.add('hid');
+  const rInfo=m.tot?`Ronde ${m.cur}/${m.tot} • `:'';
+  $('wd').textContent=me?m.w:m.h;$('info').textContent=rInfo+(me?'Giliranmu: gambar komponen ini di kanvas!':m.d+' sedang menggambar. Ketik tebakanmu di obrolan.');sfx('go');timer(m.time,()=>{})}
+ if(m.t=='s')seg(m.a,m.b,m.e);
+ if(m.t=='c')reset();
+ if(m.t=='g'){add(m.n?m.n+': '+m.x:m.x,!m.n);if(!m.n&&m.x.includes('menebak'))sfx('ok')}
+ if(m.t=='e'){clearInterval(tmr);sfx('end');$('tf').style.width=0;$('tm').textContent='';$('wd').textContent=m.l;
+  dr($('rf'),m.id);$('rs').classList.remove('hid');$('nx').classList.add('hid');
+  if(can){const v=sim(cv,$('rf'));send({t:'sim',v});$('sc').textContent=v+'%';$('info').textContent='Kemiripan gambarmu (ditambahkan ke skor)'}
+  else{$('sc').textContent='';$('info').textContent='Jawaban yang benar: '+m.l}can=false;$('tools').classList.add('hid')}
+ if(m.t=='f'){
+  $('pk-box').classList.add('hid');sfx('win');$('tf').style.width=0;can=false;clearInterval(tmr);$('tm').textContent='';$('tools').classList.add('hid');$('gi').disabled=false;
+  $('wd').textContent='Pemenang: '+m.w;$('info').textContent=`Skor tertinggi: ${m.s} poin. Host dapat memulai permainan baru.`;
+  const isMeWin=(m.w==my);
+  openWinModal({
+    badge:'PEMENANG MULTIPLAYER ONLINE',
+    title:isMeWin?`Selamat, ${m.w}!`:`Selamat kepada ${m.w}!`,
+    sub:isMeWin?'Kamu meraih poin tertinggi di ruang ini!':`${m.w} keluar sebagai pemenang permainan.`,
+    scoreLabel:'POIN NILAI PEMENANG',
+    points:m.s+' POIN',
+    extra:'Peringkat akhir seluruh pemain di ruang',
+    leaderboard:m.scores||[],
+    canReplay:isHost
+  });
+ }
+}
+
+/* Partikel konfeti saat modal pemenang muncul */
+let cfRaf=0;
+function stopConfetti(){cancelAnimationFrame(cfRaf);const o=document.getElementById('confetti');if(o)o.remove()}
+function confetti(){
+ stopConfetti();
+ if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const c=document.createElement('canvas');c.id='confetti';
+ c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999';
+ document.body.appendChild(c);
+ const x=c.getContext('2d'),dpr=window.devicePixelRatio||1;
+ const W=c.width=innerWidth*dpr,H=c.height=innerHeight*dpr;
+ const col=['#ff595e','#ffca3a','#8ac926','#1982c4','#6a4c93','#ff9f1c','#2ec4b6'];
+ const P=[];
+ const mk=(ox,oy,ang,spd)=>({x:ox,y:oy,vx:Math.cos(ang)*spd,vy:Math.sin(ang)*spd,
+  w:(6+Math.random()*6)*dpr,h:(4+Math.random()*5)*dpr,r:Math.random()*6.28,vr:(Math.random()-.5)*.3,
+  c:col[Math.random()*col.length|0],circ:Math.random()<.3,life:0});
+ for(let i=0;i<90;i++){
+  P.push(mk(0,H*.65,-Math.PI/4-Math.random()*.6,(10+Math.random()*12)*dpr));
+  P.push(mk(W,H*.65,-Math.PI*3/4+Math.random()*.6,(10+Math.random()*12)*dpr));
+ }
+ const t0=performance.now();let rain=0;
+ (function f(t){
+  const el=t-t0;x.clearRect(0,0,W,H);
+  if(el<2500&&++rain%3==0)for(let i=0;i<4;i++)P.push(mk(Math.random()*W,-10*dpr,Math.PI/2+(Math.random()-.5)*.6,(2+Math.random()*3)*dpr));
+  for(let i=P.length-1;i>=0;i--){const q=P[i];
+   q.vy+=.25*dpr;q.vx*=.99;q.vy*=.99;q.x+=q.vx;q.y+=q.vy;q.r+=q.vr;q.life++;
+   if(q.y>H+30||q.life>400){P.splice(i,1);continue}
+   x.save();x.translate(q.x,q.y);x.rotate(q.r);x.globalAlpha=Math.min(1,(400-q.life)/60);x.fillStyle=q.c;
+   if(q.circ){x.beginPath();x.arc(0,0,q.w/2,0,6.28);x.fill()}else x.fillRect(-q.w/2,-q.h/2,q.w,q.h);
+   x.restore()}
+  if(P.length||el<2500)cfRaf=requestAnimationFrame(f);else c.remove()
+ })(t0)}
+</script>
+</body>
+</html>
